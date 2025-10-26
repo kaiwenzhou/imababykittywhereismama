@@ -1,0 +1,217 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#app {
+  width: 100%;
+  max-width: 600px;
+}
+
+#game-container {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  min-height: 500px;
+}
+
+/* Header */
+header {
+  margin-bottom: 40px;
+  text-align: center;
+  position: relative;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  text-transform: lowercase;
+}
+
+.restart-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: lowercase;
+}
+
+.restart-btn:hover {
+  background: #ff5252;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.restart-btn:active {
+  transform: translateY(0);
+}
+
+/* Scene container */
+#scene-container {
+  min-height: 350px;
+}
+
+.scene {
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.scene.fade-out {
+  opacity: 0;
+}
+
+/* Emoji */
+.emoji {
+  font-size: 5rem;
+  text-align: center;
+  margin-bottom: 30px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Text */
+.text {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #444;
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 0 10px;
+}
+
+/* Ending text */
+.ending {
+  display: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ff6b6b;
+  text-align: center;
+  margin-bottom: 25px;
+  padding: 15px;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Choices */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.choice-btn {
+  background: white;
+  border: 2px solid #333;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #333;
+  text-align: center;
+  text-transform: lowercase;
+  width: 100%;
+}
+
+.choice-btn:hover {
+  background: #333;
+  color: white;
+  transform: translateX(4px);
+}
+
+.choice-btn:active {
+  transform: translateX(2px);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  #game-container {
+    padding: 30px 20px;
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  .emoji {
+    font-size: 4rem;
+    margin-bottom: 25px;
+  }
+
+  .text {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .choice-btn {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+
+  .restart-btn {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  body {
+    padding: 15px;
+  }
+
+  #game-container {
+    padding: 25px 15px;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  .emoji {
+    font-size: 3.5rem;
+  }
+
+  .text {
+    font-size: 0.95rem;
+  }
+}
+
+/* Smooth animations */
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .choice-btn,
+  .restart-btn {
+    transition: none;
+  }
+}
